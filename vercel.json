@@ -25,5 +25,5 @@
       ]
     }
   ],
-  "buildCommand": "mkdir -p public/downloads && (unzip -oq MyWord-web.zip -d public || python3 -m zipfile -e MyWord-web.zip public) && cp MyWord-Setup-x64.exe MyWord-Android.apk public/downloads/ && sed -i 's|app.js?v=studio2|app.js?v=installers12|' public/index.html && sed -i 's|No installer download is needed.|Or download MyWord 1.2 below.|;s|p.append(browserInstall);|p.append(browserInstall); for(const [file,label] of [[\"MyWord-Setup-x64.exe\",\"Windows x64 · EXE · Unsigned\"],[\"MyWord-Android.apk\",\"Android 8+ · APK · Signed by MyWord\"]]){const a=node(\"a\",label,\"choice\");a.href=\"./downloads/\"+file;a.download=file;p.append(a)}|' public/app.js"
+  "buildCommand": "python3 build.py"
 }
